@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QuantumTrade Candles Test</title>
+<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<div id="chart" style="width:800px;height:400px;"></div>
+<script>
+// Create chart
+const chart = LightweightCharts.createChart(document.getElementById("chart"), {
+    width: 800,
+    height: 400,
+    layout: { background: { color: '#0b0f19' }, textColor: 'white' },
+});
+const candles = chart.addCandlestickSeries({
+    upColor: 'green',
+    downColor: 'red',
+    borderVisible: true,
+    wickUpColor: 'green',
+    wickDownColor: 'red',
+});
+
+// Generate candles with proper timestamps
+const now = Math.floor(Date.now() / 1000); // current unix time in seconds
+let data = [];
+let price = 100;
+for (let i = 0; i < 50; i++) {
+    let open = price;
+    let close = open + (Math.random() - 0.5) * 4;
+    let high = Math.max(open, close) + Math.random() * 2;
+    let low = Math.min(open, close) - Math.random() * 2;
+    data.push({
+        time: now + i * 60, // each candle 1 minute apart
+        open: open,
+        high: high,
+        low: low,
+        close: close
+    });
+    price = close;
+}
+
+// Set data to chart
+candles.setData(data);
+</script>
+</body>
+</html>
